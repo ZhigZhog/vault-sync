@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vault Sync — Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;max-width:42em;margin:2em auto;padding:0 1em;color:#222;line-height:1.55}h1,h2{line-height:1.25}</style>
+</head><body>
+<h1>Privacy Policy — Vault Sync</h1>
+<p><em>Last updated: 2026-12-15</em></p>
+
+<p>Vault Sync is a personal open-source utility that synchronizes folders on
+your device with Git repositories you configure (e.g. GitHub).</p>
+
+<h2>What the app accesses</h2>
+<ul>
+<li><b>Files:</b> Vault Sync requests <i>All files access</i>
+(<code>MANAGE_EXTERNAL_STORAGE</code>) solely so it can read and write the
+folders you add as vaults. JGit requires real filesystem paths; scoped
+storage APIs cannot serve it. Files are accessed only inside the folders you
+configure.</li>
+<li><b>Network:</b> Used only to contact the git remote URLs you configure,
+over HTTPS.</li>
+<li><b>Credentials:</b> Your GitHub personal access token is stored in
+EncryptedSharedPreferences on-device and is sent only to the git remotes you
+configure.</li>
+</ul>
+
+<h2>What the app does NOT do</h2>
+<ul>
+<li>No analytics, telemetry, crash reporting, or tracking of any kind.</li>
+<li>No advertising, no third-party SDKs that collect data.</li>
+<li>No account registration, and nothing is transmitted to the developer.</li>
+</ul>
+
+<h2>Data you provide</h2>
+<p>Vault contents and vault configuration stay on your device and in the git
+remotes you choose. Removing a vault entry or uninstalling the app removes the
+app's stored configuration; vault files themselves are untouched.</p>
+
+<h2>Contact</h2>
+<p>Questions: open an issue on the project repository.</p>
+</body></html>

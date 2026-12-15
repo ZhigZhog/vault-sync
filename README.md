@@ -59,3 +59,15 @@ SAF can't serve it), `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`,
 ## Stack
 
 Kotlin · JGit 6.10 · WorkManager · EncryptedSharedPreferences · org.json
+
+## Play Store assets
+
+- `play-assets/` — icon (512x512), feature graphic (1024x500), screenshots
+- `docs/privacy-policy.html` — privacy policy page (serve via GitHub Pages)
+- `keystore.properties.template` — fill in for release signing (real file is gitignored)
+- Signed AAB: `gradlew bundleRelease` -> `app/build/outputs/bundle/release/app-release.aab`
+
+Store listing notes:
+- Category: Tools. Content rating: Everyone.
+- `MANAGE_EXTERNAL_STORAGE` requires a Play Console declaration + demo video (allowed category: backup/restore apps).
+- Personal dev accounts created after Nov 2023 need a 14-day closed test with 12+ opted-in testers before production.

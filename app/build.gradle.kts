@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+// Release signing reads keystore.properties (gitignored). If absent,
+// release builds stay unsigned — CI/dev builds still work.
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val hasSigning = keystoreProps["storeFile"] != null
 
 android {
     namespace = "com.zhigzhog.vaultsync"
@@ -22,6 +32,23 @@ android {
     }
 
     kotlinOptions { jvmTarget = "17" }
+
+    signingConfigs {
+        create("release") {
+            if (hasSigning) {
+                storeFile = rootProject.file(keystoreProps["storeFile"] as String)
+                storePassword = keystoreProps["storePassword"] as String
+                keyAlias = keystoreProps["keyAlias"] as String
+                keyPassword = keystoreProps["keyPassword"] as String
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = if (hasSigning)
+                signingConfigs.getByName("release") else null
+        }
+    }
 
     packaging {
         resources.excludes += setOf(
