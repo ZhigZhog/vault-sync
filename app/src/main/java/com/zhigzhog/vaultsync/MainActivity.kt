@@ -50,21 +50,7 @@ class MainActivity : AppCompatActivity() {
             logView.text = Logger.read(this) + "\n— sync queued —\n"
         }
         logView = findViewById(R.id.logView)
-        seedDefaults()
         refresh()
-    }
-
-    private fun seedDefaults() {
-        if (VaultStore.all(this).isNotEmpty()) return
-        VaultStore.save(this, listOf(VaultConfig(
-            id = UUID.randomUUID().toString(),
-            name = "CookBook",
-            path = "/storage/emulated/0/Documents/CookBook",
-            remote = "https://github.com/ZhigZhog/CookBook.git",
-            branch = "main",
-            intervalMin = 60,
-        )))
-        reschedule()
     }
 
     private val handler = android.os.Handler(android.os.Looper.getMainLooper())
