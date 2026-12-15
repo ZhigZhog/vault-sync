@@ -21,8 +21,8 @@ android {
         applicationId = "com.zhigzhog.vaultsync"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.6.1"
     }
 
     compileOptions {

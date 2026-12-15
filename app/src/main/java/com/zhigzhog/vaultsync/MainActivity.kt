@@ -177,12 +177,17 @@ class MainActivity : AppCompatActivity() {
         adapter.submit(VaultStore.all(this))
         // Pinned to the tail; restores position on relayout when the user
         // has scrolled up to read (setting text otherwise jumps to top).
+        // No repaint when the text is unchanged — avoids the churn.
         val scroll = findViewById<android.widget.ScrollView>(R.id.logScroll)
-        val savedY = scroll.scrollY
-        logView.text = Logger.read(this)
-        scroll.post {
-            if (logPinned && !logTouching) scroll.fullScroll(android.view.View.FOCUS_DOWN)
-            else scroll.scrollY = savedY.coerceAtMost((scroll.getChildAt(0)?.height ?: 0) - scroll.height)
+        val newText = Logger.read(this)
+        if (logView.text.toString() != newText) {
+            val savedY = scroll.scrollY
+            logView.text = newText
+            scroll.post {
+                val maxY = (scroll.getChildAt(0)?.height ?: 0) - scroll.height
+                if (logPinned && !logTouching) scroll.scrollTo(0, maxY)
+                else scroll.scrollY = savedY.coerceAtMost(maxY)
+            }
         }
         val btn = findViewById<android.widget.Button>(R.id.btnSyncNow)
         val busy = SyncWorker.running > 0
