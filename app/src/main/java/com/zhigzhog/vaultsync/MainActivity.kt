@@ -51,8 +51,26 @@ class MainActivity : AppCompatActivity() {
             logView.text = Logger.read(this) + "\n— sync queued —\n"
         }
         logView = findViewById(R.id.logView)
+        findViewById<android.widget.ScrollView>(R.id.logScroll).setOnTouchListener { v, ev ->
+            when (ev.action) {
+                android.view.MotionEvent.ACTION_DOWN -> logTouching = true
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                    // let the fling settle before re-evaluating the pin
+                    v.postDelayed({ logTouching = false; updateLogPin(v as android.widget.ScrollView) }, 300)
+                }
+            }
+            false
+        }
         batteryBanner()
         refresh()
+    }
+
+    private var logPinned = true
+    private var logTouching = false
+
+    private fun updateLogPin(scroll: android.widget.ScrollView) {
+        val maxY = (scroll.getChildAt(0)?.height ?: 0) - scroll.height
+        logPinned = maxY <= 0 || scroll.scrollY >= maxY - 24
     }
 
     private fun batteryBanner() {
@@ -157,7 +175,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun refresh() {
         adapter.submit(VaultStore.all(this))
+        // Pinned to the tail; restores position on relayout when the user
+        // has scrolled up to read (setting text otherwise jumps to top).
+        val scroll = findViewById<android.widget.ScrollView>(R.id.logScroll)
+        val savedY = scroll.scrollY
         logView.text = Logger.read(this)
+        scroll.post {
+            if (logPinned && !logTouching) scroll.fullScroll(android.view.View.FOCUS_DOWN)
+            else scroll.scrollY = savedY.coerceAtMost((scroll.getChildAt(0)?.height ?: 0) - scroll.height)
+        }
         val btn = findViewById<android.widget.Button>(R.id.btnSyncNow)
         val busy = SyncWorker.running > 0
         btn.isEnabled = !busy
