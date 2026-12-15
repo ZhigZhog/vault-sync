@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/editName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Name (e.g. CookBook)" />
+
+    <EditText
+        android:id="@+id/editPath"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="/storage/emulated/0/Documents/CookBook" />
+
+    <EditText
+        android:id="@+id/editRemote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="https://github.com/user/repo.git" />
+
+    <EditText
+        android:id="@+id/editBranch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="branch (default: main)" />
+
+    <EditText
+        android:id="@+id/editInterval"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="sync interval, minutes (min 15)"
+        android:inputType="number" />
+</LinearLayout>
