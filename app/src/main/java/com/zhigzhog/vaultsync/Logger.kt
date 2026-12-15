@@ -13,6 +13,7 @@ object Logger {
     private fun logFile(ctx: Context) = File(ctx.filesDir, "sync.log")
 
     fun log(ctx: Context, msg: String) {
+        android.util.Log.i("vaultsync", msg)
         val line = "${fmt.format(Date())} $msg"
         val f = logFile(ctx)
         val lines = (if (f.exists()) f.readLines() else emptyList()) + line

@@ -47,6 +47,8 @@ class SyncWorker(ctx: Context, params: WorkerParameters) :
                 // JGit wraps root causes 2-3 deep — dig them out for the log
                 val chain = generateSequence<Throwable>(e) { it.cause }
                     .joinToString(" <- ") { "${it.javaClass.simpleName}: ${it.message}" }
+                    .let { if (it.contains("not authorized", true))
+                        "$it (check PAT — invalid, expired, or missing repo access)" else it }
                 android.util.Log.e("vaultsync", "sync failed", e)
                 VaultStore.updateStatus(applicationContext, v.id, "error: $chain")
                 Logger.log(applicationContext, "[${v.name}] ERROR: $chain")

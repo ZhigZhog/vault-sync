@@ -77,6 +77,8 @@ object Secrets {
         ctx.getSharedPreferences("secrets_plain", Context.MODE_PRIVATE)
     }
 
-    fun pat(ctx: Context): String = prefs(ctx).getString(KEY_PAT, "") ?: ""
-    fun setPat(ctx: Context, v: String) = prefs(ctx).edit().putString(KEY_PAT, v).apply()
+    // trim(): pasting a token off the clipboard often carries a trailing
+    // space/newline, which makes GitHub 401 every request
+    fun pat(ctx: Context): String = (prefs(ctx).getString(KEY_PAT, "") ?: "").trim()
+    fun setPat(ctx: Context, v: String) = prefs(ctx).edit().putString(KEY_PAT, v.trim()).apply()
 }
