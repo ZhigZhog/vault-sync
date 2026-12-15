@@ -5,7 +5,9 @@ import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.work.Constraints
 import androidx.work.CoroutineWorker
+import androidx.work.NetworkType
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -84,10 +86,16 @@ class SyncWorker(ctx: Context, params: WorkerParameters) :
 
         @Volatile var running = 0; private set
 
+        // Never fire without connectivity — a run during airplane mode or
+        // a dead resolver just burns a retry and logs a bogus DNS error.
+        private val NET = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+
         fun schedule(ctx: Context, intervalMin: Int) {
             val req = PeriodicWorkRequestBuilder<SyncWorker>(
                 intervalMin.toLong().coerceAtLeast(15), TimeUnit.MINUTES,
-            ).build()
+            ).setConstraints(NET).build()
             WorkManager.getInstance(ctx)
                 .enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE, req)
         }
@@ -95,7 +103,7 @@ class SyncWorker(ctx: Context, params: WorkerParameters) :
         fun syncNow(ctx: Context) {
             WorkManager.getInstance(ctx).enqueueUniqueWork(
                 "$WORK-now", ExistingWorkPolicy.REPLACE,
-                OneTimeWorkRequestBuilder<SyncWorker>().build(),
+                OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(NET).build(),
             )
         }
     }

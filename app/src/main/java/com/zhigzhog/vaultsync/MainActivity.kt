@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.PowerManager
 import android.provider.Settings
 import android.view.LayoutInflater
 import android.widget.EditText
@@ -50,7 +51,18 @@ class MainActivity : AppCompatActivity() {
             logView.text = Logger.read(this) + "\n— sync queued —\n"
         }
         logView = findViewById(R.id.logView)
+        batteryBanner()
         refresh()
+    }
+
+    private fun batteryBanner() {
+        val banner = findViewById<android.view.View>(R.id.batteryBanner)
+        val pm = getSystemService(PowerManager::class.java)
+        if (pm.isIgnoringBatteryOptimizations(packageName)) return
+        banner.visibility = android.view.View.VISIBLE
+        findViewById<android.widget.Button>(R.id.btnBattery).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        }
     }
 
     private val handler = android.os.Handler(android.os.Looper.getMainLooper())

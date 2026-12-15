@@ -39,6 +39,28 @@
             android:text="Sync now" />
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/batteryBanner"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Battery optimization may block background sync — tap to exempt"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnBattery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fix" />
+    </LinearLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/vaultList"
         android:layout_width="match_parent"
